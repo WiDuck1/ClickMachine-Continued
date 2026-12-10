@@ -2,15 +2,16 @@ package dev.shadowsoffire.clickmachine;
 
 import dev.shadowsoffire.clickmachine.gui.ClickMachineScreen;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 
-@EventBusSubscriber(modid = ClickMachine.MODID, value = Dist.CLIENT)
+@Mod(value = ClickMachine.MODID, dist = Dist.CLIENT)
 public class ClickMachineClient {
 
-    @SubscribeEvent
-    public static void setup(RegisterMenuScreensEvent e) {
-        e.register(ClickMachine.CLICK_MACHINE_MENU.get(), ClickMachineScreen::new);
+    public ClickMachineClient(IEventBus bus) {
+        var screens = DependentDeferredRegister.createMenuScreens(ClickMachine.MODID);
+        screens.registerScreen(ClickMachine.CLICK_MACHINE_MENU, ClickMachineScreen::new);
+        screens.register(bus);
     }
 }

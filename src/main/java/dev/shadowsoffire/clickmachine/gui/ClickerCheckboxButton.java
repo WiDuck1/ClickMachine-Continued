@@ -3,11 +3,11 @@ package dev.shadowsoffire.clickmachine.gui;
 import java.util.function.BooleanSupplier;
 
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
@@ -46,7 +46,7 @@ public class ClickerCheckboxButton extends AbstractButton {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float partialTicks) {
+    public void extractContents(GuiGraphicsExtractor gfx) {
         Minecraft minecraft = Minecraft.getInstance();
         Font font = minecraft.font;
         Identifier sprite;
@@ -56,7 +56,7 @@ public class ClickerCheckboxButton extends AbstractButton {
         else {
             sprite = this.isFocused() ? CHECKBOX_HIGHLIGHTED_SPRITE : CHECKBOX_SPRITE;
         }
-        gfx.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, this.getX(), this.getY(), this.width, this.height, this.alpha);
+        gfx.blitSprite(GuiPipeline.TEXTURED, sprite, this.getX(), this.getY(), this.width, this.height, this.alpha);
         gfx.text(font, this.getMessage().getString(), this.getX() + 24, this.getY() + (this.height - 8) / 2, 0xFF404040, false);
     }
 

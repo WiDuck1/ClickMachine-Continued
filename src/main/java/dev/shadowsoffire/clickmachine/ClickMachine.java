@@ -36,6 +36,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -52,7 +53,7 @@ public class ClickMachine {
     public static final DeferredItem<net.minecraft.world.item.BlockItem> CLICK_MACHINE_ITEM = ITEMS.registerSimpleBlockItem(CLICK_MACHINE);
     public static final Supplier<BlockEntityType<ClickMachineTile>> CLICK_MACHINE_TILE = BLOCK_ENTITIES.register("click_machine",
         () -> new BlockEntityType<>(ClickMachineTile::new, Set.of(CLICK_MACHINE.get())));
-    public static final Supplier<MenuType<ClickMachineMenu>> CLICK_MACHINE_MENU = MENUS.register("click_machine",
+    public static final DeferredHolder<MenuType<?>, MenuType<ClickMachineMenu>> CLICK_MACHINE_MENU = MENUS.register("click_machine",
         () -> IMenuTypeExtension.create((id, inv, buf) -> new ClickMachineMenu(id, inv, buf.readBlockPos())));
 
     public ClickMachine(IEventBus bus) {

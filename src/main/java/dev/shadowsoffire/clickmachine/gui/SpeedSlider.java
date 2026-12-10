@@ -50,14 +50,14 @@ public class SpeedSlider extends AbstractSliderButton {
      * Converts an int value within the range into a slider percentage.
      */
     public static double normalizeValue(double value) {
-        return Mth.clamp((snapToStepClamp(value) - minValue) / (maxValue - minValue), 0.0D, 1.0D);
+        return Math.clamp((snapToStepClamp(value) - minValue) / (maxValue - minValue), 0.0D, 1.0D);
     }
 
     /**
      * Converts a slider percentage to its bounded int value.
      */
     public static int denormalizeValue(double value) {
-        return (int) snapToStepClamp(Mth.lerp(Mth.clamp(value, 0.0D, 1.0D), minValue, maxValue));
+        return (int) snapToStepClamp(Mth.lerp(Math.clamp(value, 0.0D, 1.0D), minValue, maxValue));
     }
 
     private static double snapToStepClamp(double valueIn) {
@@ -65,7 +65,7 @@ public class SpeedSlider extends AbstractSliderButton {
             valueIn = stepSize * Math.round(valueIn / stepSize);
         }
 
-        return Mth.clamp(valueIn, minValue, maxValue);
+        return Math.clamp(valueIn, minValue, maxValue);
     }
 
 }

@@ -1,0 +1,31 @@
+{
+  "stats": {
+    "minecraft:picked_up": {
+      "clickmachine:click_machine": 1
+    },
+    "minecraft:used": {
+      "clickmachine:click_machine": 1,
+      "minecraft:crafting_table": 1,
+      "minecraft:bell": 3
+    },
+    "minecraft:custom": {
+      "minecraft:interact_with_crafting_table": 1,
+      "minecraft:sprint_one_cm": 111,
+      "minecraft:time_since_rest": 1254,
+      "minecraft:walk_one_cm": 2533,
+      "minecraft:total_world_time": 1272,
+      "minecraft:leave_game": 1,
+      "minecraft:fly_one_cm": 27,
+      "minecraft:play_time": 1254,
+      "minecraft:time_since_death": 1254,
+      "minecraft:drop": 1
+    },
+    "minecraft:crafted": {
+      "clickmachine:click_machine": 1
+    },
+    "minecraft:dropped": {
+      "clickmachine:click_machine": 1
+    }
+  },
+  "DataVersion": 5023
+}

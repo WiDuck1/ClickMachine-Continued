@@ -31,7 +31,7 @@ public class ClickRecipes extends RecipeProvider {
             ShapedRecipePattern.of(Map.of(
                 'D', Ingredient.of(Items.DIORITE),
                 'C', Ingredient.of(Items.CHORUS_FLOWER),
-                'S', Ingredient.of(this.items.getOrThrow(Tags.Items.STORAGE_BLOCKS_REDSTONE))),
+                'S', Ingredient.of(this.items.getOrThrow(Tags.BlockItems.STORAGE_BLOCKS_REDSTONE.item()))),
                 List.of("DDD", "DCD", "DSD")),
             new ItemStackTemplate(ClickMachine.CLICK_MACHINE_ITEM.get(), 1));
         this.output.accept(ResourceKey.create(Registries.RECIPE, ClickMachine.loc("click_machine")), recipe, null);

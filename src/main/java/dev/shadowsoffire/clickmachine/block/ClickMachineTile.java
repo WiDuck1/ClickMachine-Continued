@@ -13,7 +13,7 @@ import dev.shadowsoffire.clickmachine.util.MachineEnergy;
 import dev.shadowsoffire.clickmachine.util.MachineInventory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.level.storage.TagValueOutput;
@@ -175,7 +175,7 @@ public class ClickMachineTile extends BlockEntity implements Consumer<ItemStack>
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
         writeSyncData(output);
         return output.buildResult();
