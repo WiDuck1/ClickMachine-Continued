@@ -2,16 +2,14 @@ package dev.shadowsoffire.clickmachine.gui;
 
 import java.util.ArrayList;
 import java.util.List;
-import com.mojang.blaze3d.platform.InputConstants;
+import java.util.Optional;
 
 import dev.shadowsoffire.clickmachine.ClickMachine;
 import dev.shadowsoffire.clickmachine.ClickMachineConfig;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.input.MouseButtonEvent;
-import java.util.Optional;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -30,8 +28,8 @@ public class ClickMachineScreen extends AbstractContainerScreen<ClickMachineMenu
     @Override
     public void init() {
         super.init();
-        int x = this.width / 2 - this.imageWidth / 2 + 30;
-        int y = this.height / 2 - this.imageHeight / 2 + 26;
+        int x = this.leftPos + 30;
+        int y = this.topPos + 26;
         this.slider = this.addRenderableWidget(new SpeedSlider(this, x, y, 100, 20));
         this.addRenderableWidget(new ClickerCheckboxButton(this, x, y + 22, 20, 20, Component.translatable("gui.clickmachine.sneaking"), 3, this.menu::isSneaking));
         this.addRenderableWidget(new ClickerCheckboxButton(this, x, y + 44, 20, 20, Component.translatable("gui.clickmachine.right_click"), 4, this.menu::isRightClicking));
@@ -39,40 +37,34 @@ public class ClickMachineScreen extends AbstractContainerScreen<ClickMachineMenu
     }
 
     @Override
-    public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
-        return this.getFocused() != null && this.isDragging() && event.button() == InputConstants.MOUSE_BUTTON_LEFT
-            ? this.getFocused().mouseDragged(event, dragX, dragY) : super.mouseDragged(event, dragX, dragY);
-    }
-
-    @Override
-    protected void extractLabels(GuiGraphicsExtractor gfx, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor gfx) {
         gfx.text(font, this.getNarrationMessage(), 8, 6, 0xFF404040, false);
         gfx.text(font, this.playerInventoryTitle, 8, this.imageHeight - 96 + 2, 0xFF404040, false);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(gfx, mouseX, mouseY, partialTicks);
-        int i = (this.width - this.imageWidth) / 2;
-        int j = (this.height - this.imageHeight) / 2;
-        gfx.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, i, j, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
-        int x = i + 150;
-        int y = j + 26;
-        gfx.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, x, y, this.imageWidth + 21, 0, 21, 64, 256, 256);
+    public void extractBackground(GuiGraphicsExtractor gfx) {
+        super.extractBackground(gfx);
+        gfx.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+        int x = this.leftPos + 150;
+        int y = this.topPos + 26;
+        gfx.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, x, y, this.imageWidth + 21, 0, 21, 64, 256, 256);
         if (ClickMachineConfig.usesRF) {
             int maxP = ClickMachineConfig.maxPowerStorage;
             double p = this.menu.getEnergy();
             double ratio = maxP == 0 ? 0 : p / maxP;
-            gfx.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, x, y, this.imageWidth, 0, 21, 64 - (int) (ratio * 64), 256, 256);
+            gfx.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, x, y, this.imageWidth, 0, 21, 64 - (int) (ratio * 64), 256, 256);
         }
         else {
-            gfx.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, x + 1, y + 1, this.imageWidth + 43, 1, 19, 62, 256, 256, 0xFF000000 | colors[(int) ((partialTicks + Minecraft.getInstance().player.tickCount / 0.5F) % colors.length)]);
+            gfx.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, x + 1, y + 1, this.imageWidth + 43, 1, 19, 62, 256, 256, 0xFF000000 | colors[(int) ((gfx.partialTicks() + Minecraft.getInstance().player.tickCount / 0.5F) % colors.length)]);
         }
     }
 
     @Override
-    protected void extractTooltip(GuiGraphicsExtractor gfx, int x, int y) {
-        super.extractTooltip(gfx, x, y);
+    public void extractContents(GuiGraphicsExtractor gfx) {
+        super.extractContents(gfx);
+        int x = gfx.mouseX();
+        int y = gfx.mouseY();
         if (this.isHovering(150, 26, 21, 64, x, y)) {
             if (ClickMachineConfig.usesRF) {
                 List<Component> comps = new ArrayList<>(2);

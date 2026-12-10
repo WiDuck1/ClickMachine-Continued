@@ -22,7 +22,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -39,7 +39,7 @@ public class ClickMachineBlock extends Block implements EntityBlock {
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
 
     public ClickMachineBlock(BlockBehaviour.Properties properties) {
-        super(properties.mapColor(MapColor.METAL).sound(SoundType.METAL).strength(5));
+        super(properties.mapColor(MapColor.METAL).sound(BlockSoundSets.METAL).strength(5));
         this.registerDefaultState(this.defaultBlockState().setValue(ACTIVE, true));
     }
 

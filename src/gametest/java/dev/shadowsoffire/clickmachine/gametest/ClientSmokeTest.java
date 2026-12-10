@@ -77,7 +77,9 @@ public final class ClientSmokeTest implements ClientModInitializer {
             screen.mouseReleased(end);
         }
         if (buttonsSent && menu.isSneaking() && !menu.isRightClicking() && menu.getSpeedIdx() == 8 && menu.getEnergy() == 40000) {
-            if (screen.children().size() != 3) throw new IllegalStateException("Expected the speed slider and two checkboxes");
+            long sliders = screen.children().stream().filter(SpeedSlider.class::isInstance).count();
+            long checkboxes = screen.children().stream().filter(ClickerCheckboxButton.class::isInstance).count();
+            if (sliders != 1 || checkboxes != 2) throw new IllegalStateException("Expected the speed slider and two checkboxes");
             if (++renderedTicks == 40) {
                 ClickMachine.LOG.info("CLIENT SMOKE PASSED: fresh world created, menu rendered, inventory and 40000 RF synchronized, checkbox clicks and speed-slider drag applied");
                 passed = true;
